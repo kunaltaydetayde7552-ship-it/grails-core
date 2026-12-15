@@ -127,6 +127,22 @@ class NumberInputRendererSpec extends ClosureCaptureSpecification {
 
         when:
         property = Mock(DomainProperty) {
+            1 * getType() >> BigDecimal
+            1 * getConstrained() >> Mock(Constrained) {
+                1 * getRange() >> null
+                2 * getScale() >> 0
+                1 * getMin() >> null
+                1 * getMax() >> null
+            }
+        }
+        closureCapture = getClosureCapture(renderer.renderInput([:], property))
+
+        then:
+        closureCapture.calls[0].name == "input"
+        closureCapture.calls[0].args[0] == ["type": "number", "step": "1"]
+
+        when:
+        property = Mock(DomainProperty) {
             1 * getType() >> Integer
             1 * getConstrained() >> Mock(Constrained) {
                 1 * getRange() >> null

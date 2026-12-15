@@ -58,7 +58,7 @@ class NumberInputRenderer implements DomainInputRenderer {
                 attributes.step = 'any'
             }
             if (constraints?.scale != null) {
-                attributes.step = "0.${'0' * (constraints.scale - 1)}1"
+                attributes.step = constraints.scale == 0 ? '1' : "0.${'0' * (constraints.scale - 1)}1"
             }
             if (constraints?.min != null) {
                 attributes.min = constraints.min
