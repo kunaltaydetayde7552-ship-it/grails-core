@@ -74,6 +74,7 @@ import org.hibernate.type.Type;
 
 import org.springframework.beans.BeanUtils;
 import org.springframework.core.convert.ConversionService;
+import org.springframework.core.convert.support.DefaultConversionService;
 
 import org.grails.datastore.gorm.finders.DynamicFinder;
 import org.grails.datastore.mapping.model.PersistentEntity;
@@ -174,7 +175,12 @@ public abstract class AbstractHibernateCriteriaBuilder extends GroovyObjectSuppo
     protected int aliasCount;
     protected boolean paginationEnabledList = false;
     protected List<Order> orderEntries;
-    protected ConversionService conversionService;
+    /**
+     * Standalone criteria builders do not have a datastore from which to obtain a
+     * conversion service.  Keep a usable default for pagination and allow the
+     * datastore/integration layer to replace it through {@link #setConversionService}.
+     */
+    protected ConversionService conversionService = new DefaultConversionService();
     protected int defaultFlushMode;
     protected AbstractHibernateDatastore datastore;
 

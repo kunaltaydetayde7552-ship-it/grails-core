@@ -152,6 +152,18 @@ class QueryArgumentsReachTheStatementSpec extends Specification {
         dataSource.settings.contains('setFetchSize:50')
     }
 
+    @Rollback
+    void 'a standalone criteria builder can paginate without an injected conversion service'() {
+        given:
+        saveItems()
+
+        when:
+        List found = new HibernateCriteriaBuilder(QargsItem, hibernateDatastore.sessionFactory).list(max: 1) { }
+
+        then:
+        found.size() == 1
+    }
+
     /**
      * Records the fetch size and the query timeout that are set on each prepared statement of its connections.
      */
